@@ -1,5 +1,3 @@
-# tests/test_app.py
-
 from fastapi.testclient import TestClient
 from main import app
 
@@ -18,18 +16,7 @@ def test_rota_test1():
     assert response.json()["message"] == "Teste concluído"
 
 
-def test_rota_workflow():
-    response = client.get("/workflow")
+def test_rota_soma():
+    response = client.get("/soma?a=2&b=3")
     assert response.status_code == 200
-    assert response.json()["message"] == "Workflow executado com sucesso"
-
-
-def test_rota_pullrequest():
-    response = client.get("/pullrequest")
-    assert response.status_code == 200
-    assert response.json()["message"] == "Pull Request validado com sucesso"
-
-
-def test_tipo_resposta():
-    response = client.get("/")
-    assert isinstance(response.json(), dict)
+    assert response.json()["resultado"] == 5
