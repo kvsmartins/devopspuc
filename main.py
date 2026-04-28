@@ -1,3 +1,5 @@
+# main.py
+
 from fastapi import FastAPI
 import random
 
@@ -34,3 +36,24 @@ def pull_request():
     return {
         "message": "Pull Request validado com sucesso"
     }
+
+
+# Funções auxiliares para evitar erro no pytest
+# (caso ainda exista import antigo no test_app.py)
+
+def soma(a, b):
+    return a + b
+
+
+def subtracao(a, b):
+    return a - b
+
+
+def multiplicacao(a, b):
+    return a * b
+
+
+def divisao(a, b):
+    if b == 0:
+        return "Erro: divisão por zero"
+    return a / b
